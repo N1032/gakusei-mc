@@ -22,6 +22,11 @@ window.showToast = function(msg) {
   let currentPage = path.substring(path.lastIndexOf('/') + 1) || 'index.html';
   if (currentPage === '') currentPage = 'index.html';
 
+  // data.js の共通YouTube設定を参照（未定義時の保険つき）
+  const ytLiveUrl = (typeof youtubeConfig !== 'undefined' && youtubeConfig.liveUrl)
+    ? youtubeConfig.liveUrl
+    : 'https://www.youtube.com/@MUMEI_1032/live';
+
   // 1. 上部告知バー・ドロワー・ヘッダーのHTMLテンプレート
   const headerLayoutHTML = `
     <!-- 上部告知バー (右から左へのテロップスライド) -->
@@ -66,7 +71,7 @@ window.showToast = function(msg) {
           </a>
         </li>
         <li>
-          <a href="https://www.youtube.com/live/G2NF4WxpQNs?si=GoggEODTBZEGC1Ld" target="_blank" rel="noopener noreferrer">
+          <a href="${ytLiveUrl}" target="_blank" rel="noopener noreferrer">
             YouTube公式配信
             <svg class="icon-ext" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><path d="M7 17L17 7M17 7H9M17 7V15"/></svg>
           </a>
@@ -141,7 +146,7 @@ window.showToast = function(msg) {
             Discord
             <svg class="icon-ext" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><path d="M7 17L17 7M17 7H9M17 7V15"/></svg>
           </a>
-          <a href="https://www.youtube.com/live/G2NF4WxpQNs?si=GoggEODTBZEGC1Ld" target="_blank" rel="noopener noreferrer">
+          <a href="${ytLiveUrl}" target="_blank" rel="noopener noreferrer">
             YouTube配信
             <svg class="icon-ext" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><path d="M7 17L17 7M17 7H9M17 7V15"/></svg>
           </a>

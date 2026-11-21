@@ -28,7 +28,7 @@
         建築サーバー。
       </h1>
       <p class="hero-lead">
-        それは、昔存在した幻のサーバーを再現するためにとある一人の学生が思い立って造り上げた、パクリと（少々の）不具合が積み重なった壮大なるサーバー</span>である。
+        それは、昔存在した幻のサーバーを再現するためにとある一人の学生が思い立って造り上げた、パクリと（少々の）不具合が積み重なった壮大なるサーバーである。
       </p>
 
       <!-- サーバー接続情報エリア (ボックス内タブ切り替え) -->
@@ -277,14 +277,21 @@
     // === プラットフォーム（Java/Bedrock）切り替え処理 ===
     window.switchPlatform = function(platform) {
       const isJava = platform === 'java';
-      // タブボタンの見た目を切り替え
       document.getElementById('tab-java').classList.toggle('active', isJava);
       document.getElementById('tab-bedrock').classList.toggle('active', !isJava);
-      
-      // アドレス表示エリアの切り替え
+
       document.getElementById('box-java').style.display = isJava ? 'flex' : 'none';
       document.getElementById('box-bedrock').style.display = isJava ? 'none' : 'flex';
     };
+
+    // === YouTube URLまたはIDから11文字の動画IDを抽出する補助関数 ===
+    function extractYouTubeId(input) {
+      if (!input) return '';
+      const trimmed = input.trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+      const match = trimmed.match(/(?:youtube\.com\/(?:watch\?v=|live\/|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return match ? match[1] : '';
+    }
 
     // === YouTube API ===
     const ytScript = document.createElement('script');
@@ -294,8 +301,43 @@
 
     let ytPlayer;
     function onYouTubeIframeAPIReady() {
+      const cfg = (typeof youtubeConfig !== 'undefined') ? youtubeConfig : {};
+      const channelId = (cfg.channelId || '').trim();
+      const videoId = extractYouTubeId(cfg.videoIdOrUrl || '');
+
+      const playerEvents = {
+        onReady: (event) => {
+          event.target.mute();
+          event.target.playVideo();
+        },
+        onStateChange: (event) => {
+          const wrapper = document.getElementById('heroVideoWrapper');
+          if (event.data === YT.PlayerState.PLAYING) {
+            if (wrapper) wrapper.classList.add('is-playing');
+          } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+            event.target.playVideo();
+          }
+        },
+        onError: () => {
+          const wrapper = document.getElementById('heroVideoWrapper');
+          if (wrapper) wrapper.classList.remove('is-playing');
+        }
+      };
+
+      // 1. チャンネルIDが設定されている場合：常にそのチャンネルの最新ライブを自動再生
+      if (channelId) {
+        const container = document.getElementById('youtubePlayer');
+        if (container) {
+          container.outerHTML = `<iframe id="youtubePlayer" src="https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(channelId)}&autoplay=1&mute=1&controls=0&disablekb=1&fs=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&enablejsapi=1" allow="autoplay; encrypted-media" frameborder="0"></iframe>`;
+          ytPlayer = new YT.Player('youtubePlayer', { events: playerEvents });
+        }
+        return;
+      }
+
+      // 2. チャンネルIDが空の場合：videoIdOrUrl で指定した配信／動画を再生
+      if (!videoId) return;
       ytPlayer = new YT.Player('youtubePlayer', {
-        videoId: 'G2NF4WxpQNs',
+        videoId: videoId,
         playerVars: {
           autoplay: 1,
           mute: 1,
@@ -303,33 +345,14 @@
           disablekb: 1,
           fs: 0,
           loop: 1,
-          playlist: 'G2NF4WxpQNs',
+          playlist: videoId,
           playsinline: 1,
           rel: 0,
           showinfo: 0,
           modestbranding: 1,
           iv_load_policy: 3
         },
-        events: {
-          onReady: (event) => {
-            event.target.mute();
-            event.target.playVideo();
-          },
-          onStateChange: (event) => {
-            const wrapper = document.getElementById('heroVideoWrapper');
-            if (event.data === YT.PlayerState.PLAYING) {
-              if (wrapper) wrapper.classList.add('is-playing');
-            } else if (event.data === YT.PlayerState.PAUSED) {
-              event.target.playVideo();
-            } else if (event.data === YT.PlayerState.ENDED) {
-              event.target.playVideo();
-            }
-          },
-          onError: () => {
-            const wrapper = document.getElementById('heroVideoWrapper');
-            if (wrapper) wrapper.classList.remove('is-playing');
-          }
-        }
+        events: playerEvents
       });
     }
 
@@ -346,8 +369,7 @@
 
     // 最新情報・タイムライン描画 ＆ その他UI動作
     document.addEventListener('DOMContentLoaded', () => {
-      
-      // スマホ検知＆初期タブ切り替え（iPhone, iPad, iPod, Android端末の場合に統合版タブを開く）
+      // スマホ検知＆初期タブ切り替え
       const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
       if (isMobile) {
         window.switchPlatform('bedrock');

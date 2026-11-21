@@ -4,6 +4,22 @@
  */
 
 // ==========================================================================
+// 0. YouTube配信・背景動画の共通設定（ここだけ書き換えれば全ページに反映）
+// ==========================================================================
+const youtubeConfig = {
+  // サイト内の「配信を見る」「YouTube公式配信」リンクの飛び先
+  liveUrl: "https://www.youtube.com/@MUMEI_1032/live",
+
+  // 【任意・おすすめ】背景動画を「今の最新ライブ配信」に自動追従させたい場合は
+  // 「UC」から始まるチャンネルIDをここに入力（例: "UCxxxxxxxxxxxxxxxxxxxxxx"）
+  // ※空欄 "" の場合は、下の videoIdOrUrl が背景に流れます
+  channelId: "UC4M67y5Gdp9vSmNwL4v9qdQ",
+
+  // 背景に流す特定の配信／動画（URLをそのまま貼っても、11文字の動画IDだけでもOK）
+  videoIdOrUrl: "https://www.youtube.com/live/G2NF4WxpQNs?si=GoggEODTBZEGC1Ld"
+};
+
+// ==========================================================================
 // 1. 上部告知バーのテロップデータ (スライドで自動切り替え)
 // ==========================================================================
 const announcementsData = [
@@ -11,7 +27,7 @@ const announcementsData = [
     badge: "LIVE",
     text: "サーバーの様子はYouTubeにて配信中！",
     linkText: "配信を見る",
-    linkUrl: "https://www.youtube.com/live/G2NF4WxpQNs?si=GoggEODTBZEGC1Ld",
+    linkUrl: youtubeConfig.liveUrl,
     isExternal: true
   },
   {
@@ -47,10 +63,9 @@ const newsData = {
         ]
       }
     ]
-  
   },
   timeline: [
-    { date: "2026/11/02", text: "Bedrock v26.60に対応"},
+    { date: "2026/11/02", text: "Bedrock v26.60に対応" },
     { date: "2026/10/12", text: "WorldEdit範囲選択機能の拡張。ウェルカムメッセージ機能の実装" },
     { date: "2026/10/10", text: "ロビーワールドの改良を実施。" },
     { date: "2026/10/06", text: "インベントリスロットが置き換わる不具合を修正。ウィンドチャージ上限設定、ワールドメニュー判定改良。" },
@@ -103,7 +118,7 @@ const featuresData = [
     id: "feat-command-sign",
     title: "コマンド看板機能",
     tag: "INTERACTIVE",
-    command: "「##」から設定したいコマンドを看板に記入　（例）##wo me（自分のワールドに移動するコマンド看板）",
+    command: "「##」から設定したいコマンドを看板に記入 （例）##wo me（自分のワールドに移動するコマンド看板）",
     description: "看板をクリック（タップ）することで、割り当てたコマンドが自動的に発動するギミック看板を設置できます。",
     detail: "ワールド内の特定エリアへのテレポート看板や、簡易アトラクションのスイッチとして応用可能です。看板文字へのカラーコード装飾にも対応しています。<span class=\"marker\">長文の場合はコマンドのスペースが入る位置で改行してください。</span>"
   },
@@ -115,7 +130,7 @@ const featuresData = [
     description: "椅子として配置した階段ブロックやハーフブロック、カーペットなど右クリックすることで、その場に腰掛けることができます。",
     detail: "立ち上がる際はスニーク（しゃがみ）操作を行うだけです。内装の撮影や歓談スペースでの利用に適しています。"
   },
-    {
+  {
     id: "feat-login-days",
     title: "ログイン日数トラッキング機能",
     tag: "STATISTICS",
