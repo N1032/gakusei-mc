@@ -32,18 +32,11 @@ const announcementsData = [
   },
   {
     badge: "NEWS",
-    text: "【統合版・重要】v26.60に対応しました。",
+    text: "【Java版・統合版】参加推奨バージョンが変更されました！",
     linkText: "詳細を見る",
     linkUrl: "index.html#sec-whats-new",
     isExternal: false
   },
-  {
-    badge: "NEWS",
-    text: "【統合版ユーザー】サーバーへ接続するアドレスが変更されています！",
-    linkText: "詳細を見る",
-    linkUrl: "index.html#sec-whats-new",
-    isExternal: false
-  }
 ];
 
 // ==========================================================================
@@ -52,19 +45,20 @@ const announcementsData = [
 const newsData = {
   currentTopic: {
     badge: "2026/11/02 UPDATED",
-    title: "【統合版・重要】v26.60に対応しました。",
-    description: "Minecraft Bedrock Editionのv26.60（最新版）に対応しました。このアップデートから、NetherNetを用いた接続方法でサーバーに接続する仕様に変更されたため、統合版を使用されている方はIPアドレスを以下のアドレス・ポートに変更して頂く必要があります。（なおJavaユーザーの方は今までのアドレスで接続できます。）<br>統合版をご利用の方は最新バージョンへアップデートしていただいて大丈夫ですが、Minecraftの自動アップデートはOFFの設定にした状態でお願いいたします。（自動アップデートが有効のままですと、Minecraftのアップデートにサーバーのアップデートが追いつかず、サーバーへ接続できなくなる場合があります。）",
+    title: "【Java版・Bedrock版】参加推奨バージョンが引き上げられました",
+    description: "サーバーのプラグインを更新したため、参加推奨バージョンが引き上げられました。推奨されないバージョンでの参加は一部ブロックが正しく表示されないため、推奨バージョンでのサーバー参加をオススメします。<br>統合版をご利用の方は最新バージョンへアップデートしていただいて大丈夫ですが、Minecraftの自動アップデートはOFFの設定にした状態でお願いいたします。（自動アップデートが有効のままですと、Minecraftのアップデートにサーバーのアップデートが追いつかず、サーバーへ接続できなくなる場合があります。）",
     sections: [
       {
-        heading: "Bedrock Edition向け：新しいアドレス・ポート情報",
+        heading: "推奨バージョン",
         items: [
-          "アドレス：<code>floralseabird.wdn.gg</code>",
-          "ポート：<code>443</code>"
+          "Java版：<code>26.3</code>",
+          "Bedrock版：<code>v26.70</code>"
         ]
       }
     ]
   },
   timeline: [
+    { date: "2026/12/12", text: "Java 26.3 / Bedrock v26.70に対応"},
     { date: "2026/11/02", text: "Bedrock v26.60に対応" },
     { date: "2026/10/12", text: "WorldEdit範囲選択機能の拡張。ウェルカムメッセージ機能の実装" },
     { date: "2026/10/10", text: "ロビーワールドの改良を実施。" },
@@ -82,6 +76,7 @@ const newsData = {
 // 3. 独自システム・機能解説 (features.html)
 // ==========================================================================
 const featuresData = [
+  
   {
     id: "feat-world-menu",
     title: "ワールドメニュー機能",
@@ -122,6 +117,25 @@ const featuresData = [
     description: "看板をクリック（タップ）することで、割り当てたコマンドが自動的に発動するギミック看板を設置できます。",
     detail: "ワールド内の特定エリアへのテレポート看板や、簡易アトラクションのスイッチとして応用可能です。看板文字へのカラーコード装飾にも対応しています。<span class=\"marker\">長文の場合はコマンドのスペースが入る位置で改行してください。</span>"
   },
+
+  {
+    id: "welcome-message",
+    title: "ウェルカムメッセージ",
+    tag: "CUSTOMIZATION",
+    command: "/wo s msg [任意のメッセージ]",
+    description: "自分のワールドにやってきた来訪者に対して自動的にメッセージを送信します。",
+    detail: "自分のワールドを紹介する一文を書いてみましょう！"
+  },
+
+  {
+    id: "sightseeing",
+    title: "観光スポット機能",
+    tag: "CUSTOMIZATION",
+    command: "/wo point add",
+    description: "自分のワールドにやってきた来訪者が使える、そのワールド内でのテレポート機能です。",
+    detail: "見てもらいたい建築や場所にスポットを登録して、来訪者が訪れやすくなるようにしてみましょう！"
+  },
+
   {
     id: "feat-sit",
     title: "着席機能",
@@ -144,7 +158,7 @@ const featuresData = [
 // 4. サーバーコマンド一覧 (commands.html)
 // ==========================================================================
 const commandsData = [
-  { syntax: "/wo", desc: "ワールド管理メニュー（GUI）を開く", category: "world", categoryLabel: "ワールド基本" },
+  { syntax: "/wo", desc: "ワールド管理メニューを開く", category: "world", categoryLabel: "ワールド基本" },
   { syntax: "/wo me", desc: "自分のワールドにテレポート移動する", category: "world", categoryLabel: "ワールド基本" },
   { syntax: "/wo [プレイヤー名]", desc: "指定したプレイヤーのワールドに移動する", category: "world", categoryLabel: "ワールド基本" },
   { syntax: "/wo gm [1-3]", desc: "ゲームモードを変更する（1:クリエイティブ / 2:アドベンチャー / 3:スペクテイター）", category: "world", categoryLabel: "ワールド基本" },
@@ -155,6 +169,11 @@ const commandsData = [
   { syntax: "/wo visit", desc: "お出かけリストを開く", category: "world", categoryLabel: "ワールド基本" },
   { syntax: "/wo favo", desc: "現在滞在しているワールドをお気に入りに登録する", category: "world", categoryLabel: "ワールド基本" },
   { syntax: "/wo tp [X] [Y] [Z]", desc: "そのワールド内の指定された座標へテレポートする", category: "world", categoryLabel: "ワールド基本" },
+  { syntax: "/wo point add", desc: "観光スポットを追加する", category: "world", categoryLabel: "ワールド基本" },
+  { syntax: "/wo point del [ポイント名]", desc: "観光スポットを削除する", category: "world", categoryLabel: "ワールド基本" },
+  { syntax: "/wo point rename [変更前のポイント名] [変更後のポイント名]", desc: "観光スポットの名称を変更する", category: "world", categoryLabel: "ワールド基本" },
+  { syntax: "/wo point list", desc: "観光スポット一覧表を表示する", category: "world", categoryLabel: "ワールド基本" },
+  
 
   { syntax: "/wo s", desc: "ワールド設定メニューを開く", category: "world-setting", categoryLabel: "ワールド設定" },
   { syntax: "/wo s setspawn", desc: "自分のワールドの初期スポーン地点をセット", category: "world-setting", categoryLabel: "ワールド設定" },
