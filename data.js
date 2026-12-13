@@ -32,11 +32,17 @@ const announcementsData = [
   },
   {
     badge: "NEWS",
-    text: "【Java版・統合版】参加推奨バージョンが変更されました！",
+    text: "【Java版・統合版】参加推奨バージョンが変更されました",
     linkText: "詳細を見る",
-    linkUrl: "index.html#sec-whats-new",
+    linkUrl: "index.html#sec-about",
     isExternal: false
   },
+  {
+    badge: "NEWS",
+    text: "ワールドデータダウンロードサービスを開始しました",
+    linkText: "詳細を見る",
+    linkUrl: "index.html#sec-whats-new"
+  }
 ];
 
 // ==========================================================================
@@ -44,31 +50,33 @@ const announcementsData = [
 // ==========================================================================
 const newsData = {
   currentTopic: {
-    badge: "2026/11/02 UPDATED",
-    title: "【Java版・Bedrock版】参加推奨バージョンが引き上げられました",
-    description: "サーバーのプラグインを更新したため、参加推奨バージョンが引き上げられました。推奨されないバージョンでの参加は一部ブロックが正しく表示されないため、推奨バージョンでのサーバー参加をオススメします。<br>統合版をご利用の方は最新バージョンへアップデートしていただいて大丈夫ですが、Minecraftの自動アップデートはOFFの設定にした状態でお願いいたします。（自動アップデートが有効のままですと、Minecraftのアップデートにサーバーのアップデートが追いつかず、サーバーへ接続できなくなる場合があります。）",
+    badge: "2026/12/14 UPDATED",
+    title: "【Java版・Bedrock版】ワールドデータダウンロードサービスを開始しました",
+    description: "ご自身のワールドデータを任意のタイミングでダウンロードできるようになりました。ゲーム内で<code>/dlworld</code>を実行すると、10分間有効のIDとパスワードが発行されます。<a href='https://m1032.duckdns.org'>【専用ページ】</a>に発行されたIDとパスワードを使用するとワールドデータのダウンロードが開始されます。",
     sections: [
       {
-        heading: "推奨バージョン",
+        heading: "使用方法",
         items: [
-          "Java版：<code>26.3</code>",
-          "Bedrock版：<code>v26.70</code>"
+          "ゲーム内で<code>/dlworld</code>を実行する",
+          "<span class=\"marker\"><a href='https://m1032.duckdns.org'>【ダウンロード専用ページ】</a></span>からIDとパスワードを入力してワールドデータをダウンロードします。",
+          "専用ページを開くとダウンロードサービスのみに適応される利用規約が表示されます。同意しない場合はページを閉じてください。"
         ]
       }
     ]
   },
   timeline: [
+    { date: "2026/12/14", text: "ワールドデータダウンロードサービス開始"},
     { date: "2026/12/12", text: "Java 26.3 / Bedrock v26.70に対応"},
     { date: "2026/11/02", text: "Bedrock v26.60に対応" },
     { date: "2026/10/12", text: "WorldEdit範囲選択機能の拡張。ウェルカムメッセージ機能の実装" },
-    { date: "2026/10/10", text: "ロビーワールドの改良を実施。" },
-    { date: "2026/10/06", text: "インベントリスロットが置き換わる不具合を修正。ウィンドチャージ上限設定、ワールドメニュー判定改良。" },
-    { date: "2026/10/05", text: "WorldEdit置換機能 <code>//tool repl</code> コマンドを追加。" },
-    { date: "2026/10/04", text: "WorldEdit選択範囲の可視化、ペースト前プレビュー（<code>/set view</code>）、短縮コマンド（<code>/s</code>, <code>/c</code>, <code>/p</code>, <code>/d</code>）を実装。" },
-    { date: "2026/10/03", text: "<span class=\"marker\">第2シーズン サービス開始</span>：ホストサーバースペックの増強、レッドストーン回路の解禁、UI改良。" },
-    { date: "2026/08/31", text: "第1シーズン サービス終了（希望者へワールドデータの配布を実施）。" },
-    { date: "2026/08/06", text: "クリエイティブ中にスプラッシュポーションを投げることで空中にガラス足場を生成する支援機能を実装。" },
-    { date: "2026/07/27", text: "学生サーバー プロジェクト始動。" }
+    { date: "2026/10/10", text: "ロビーワールドの改良を実施" },
+    { date: "2026/10/06", text: "インベントリスロットが置き換わる不具合を修正。ウィンドチャージ上限設定、ワールドメニュー判定改良" },
+    { date: "2026/10/05", text: "WorldEdit置換機能 <code>//tool repl</code> コマンドを追加" },
+    { date: "2026/10/04", text: "WorldEdit選択範囲の可視化、ペースト前プレビュー（<code>/set view</code>）、短縮コマンド（<code>/s</code>, <code>/c</code>, <code>/p</code>, <code>/d</code>）を実装" },
+    { date: "2026/10/03", text: "<span class=\"marker\">第2シーズン サービス開始</span>：ホストサーバースペックの増強、レッドストーン回路の解禁、UI改良" },
+    { date: "2026/08/31", text: "第1シーズン サービス終了（希望者へワールドデータの配布を実施）" },
+    { date: "2026/08/06", text: "クリエイティブ中にスプラッシュポーションを投げることで空中にガラス足場を生成する支援機能を実装" },
+    { date: "2026/07/27", text: "学生サーバー プロジェクト始動" }
   ]
 };
 
@@ -151,6 +159,14 @@ const featuresData = [
     command: "自動集計（ログイン時に記録）",
     description: "サーバーへの累計参加日数を自動でカウント・記録します。",
     detail: "長期にわたってサーバーで活動しているプレイヤーのステータスとして機能します。"
+  },
+  {
+    id: "dlworld",
+    title: "ワールドデータダウンロードサービス",
+    tag: "BACKUP",
+    command: "/dlworld",
+    description: "ご自身のワールドデータを任意のタイミングでダウンロードすることができます。",
+    detail: "ゲーム内でコマンドを実行し、発行されるIDとパスワードをメモします。<span class=\"marker\"><a href='https://m1032.duckdns.org'>【ダウンロード専用ページ】</a></span>からIDとパスワードを入力してワールドデータをダウンロードします。<br>専用ページを開くとダウンロードサービスのみに適応される利用規約が表示されます。同意しない場合はページを閉じてください。"
   }
 ];
 
@@ -204,5 +220,6 @@ const commandsData = [
   { syntax: "//sel extend", desc: "拡張選択（右クリックしたブロックを含めて直方体を自動拡大）", category: "worldedit", categoryLabel: "WorldEdit" },
   { syntax: "//sel cuboid", desc: "標準の四角形（直方体）選択に戻す", category: "worldedit", categoryLabel: "WorldEdit" },
 
-  { syntax: "/nametag [称号テキスト]", desc: "称号を任意に設定", category: "other", categoryLabel: "その他" }
+  { syntax: "/nametag [称号テキスト]", desc: "称号を任意に設定", category: "other", categoryLabel: "その他" },
+  { syntax: "/dlworld", desc: "ワールドデータダウンロードのIDとパスワードを発行", category: "other", categoryLabel: "その他" }
 ];
